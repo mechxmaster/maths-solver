@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ganita Manjari — Class 9 Math Solver</title>
+  <meta name="description" content="NCERT Class 9 Maths (Ganita Manjari) formula reference and problem solver covering all 8 chapters.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <div class="badge">NCERT Class 9 · Ganita Manjari</div>
+    <h1>📘 Math Solver</h1>
+    <p class="subtitle">All 8 chapters · Formulas &amp; Calculator</p>
+  </header>
+
+  <main class="container">
+
+    <!-- Chapter Selector -->
+    <section class="card">
+      <label for="topic" class="section-label">📚 Select Chapter</label>
+      <select id="topic"></select>
+
+      <div class="formula-box">
+        <h2 class="formula-title">Key Formulas</h2>
+        <ul id="formulas"></ul>
+      </div>
+    </section>
+
+    <!-- Calculator -->
+    <section class="card">
+      <label for="input" class="section-label">🧮 Expression Solver</label>
+      <div class="input-row">
+        <input type="text" id="input" placeholder="e.g. 2 + 3 * 4  or  sqrt(16)">
+
+        <!-- Camera / Upload button -->
+        <button id="camera-btn" onclick="document.getElementById('img-upload').click()" title="Upload a photo of your problem">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+        </button>
+        <input type="file" id="img-upload" accept="image/*" style="display:none" onchange="handleImage(event)">
+
+        <button id="solve-btn" onclick="solve()">Solve</button>
+      </div>
+
+      <!-- OCR preview & status -->
+      <div id="ocr-area" style="display:none">
+        <img id="ocr-preview" alt="Uploaded problem" />
+        <div id="ocr-status">
+          <span id="ocr-spinner" class="spinner"></span>
+          <span id="ocr-msg">Reading image…</span>
+        </div>
+      </div>
+
+      <div id="result-box">
+        <p id="result"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Based on NCERT Ganita Manjari 2026–27 · Class 9 Mathematics</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="script.js"></script>
+
+</body>
+
+</html>
